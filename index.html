@@ -50,7 +50,8 @@ h1 em{font-style:normal;background:linear-gradient(90deg,rgba(255,255,255,.95) 0
 .lede{color:var(--text2);font-size:16px;margin:0 0 18px}
 
 /* video */
-.vid{position:relative;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--accent-line);box-shadow:0 0 0 1px rgba(74,158,255,.10),0 24px 70px rgba(0,0,0,.55);aspect-ratio:var(--ar,9/16);max-height:78vh;margin:0 auto}
+.vid{position:relative;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--accent-line);box-shadow:0 0 0 1px rgba(74,158,255,.10),0 24px 70px rgba(0,0,0,.55);aspect-ratio:var(--ar,16/9);width:100%;margin:0 auto}
+.vid.portrait{width:min(100%,calc(78vh * 9 / 16))}
 .vid video,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
 .vid-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);font-size:14px;background:linear-gradient(160deg,#0f182b,#070b16)}
 .vid-empty b{display:block;color:var(--text);font-family:'Cal Sans','Inter',sans-serif;font-weight:400;font-size:20px;margin-bottom:6px}
@@ -84,7 +85,7 @@ h2{font-size:25px;line-height:1.15;margin:0 0 14px}
 .num small{font-family:'Inter',sans-serif;font-size:14px;color:var(--muted);margin-left:6px}
 .niche{font-weight:600;font-size:15px;margin:8px 0 2px}
 .card p{color:var(--text2);font-size:14px;line-height:1.5}
-.logos{margin:18px -20px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.logos{margin:0 -20px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .logos-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0 0 12px}
 .mq-track{display:flex;gap:36px;width:max-content;align-items:center;animation:mq 40s linear infinite}
 .mq-track img{height:26px;width:auto;opacity:.85}
@@ -109,7 +110,26 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0}
 footer a{text-decoration:none}
 footer a:hover{text-decoration:underline}
 
-@media (min-width:760px){h1{font-size:42px}.wrap{max-width:620px}.vid{max-height:72vh}}
+@media (min-width:760px){h1{font-size:42px}.wrap{max-width:680px}}
+/* desktop: wide video, then two columns */
+.grid2{display:grid;gap:0}
+.see p a,.faq p a{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap}
+.see p+p{margin-top:6px}
+@media (min-width:980px){
+  .wrap{max-width:1080px;padding:0 40px}
+  .top{padding:26px 0 10px}
+  .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px 56px;align-items:end;margin:18px 0 26px}
+  .intro .ok{grid-column:2;grid-row:1 / span 2;align-self:center;margin:0}
+  .intro h1{grid-column:1;grid-row:1;font-size:56px;margin:0}
+  .intro .lede{grid-column:1;grid-row:2;font-size:18px;margin:0;max-width:600px}
+  .media{max-width:980px;margin:0 auto}
+  .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;align-items:start}
+  section{padding-top:56px}
+  h2{font-size:30px}
+  .logos-sec{padding-top:56px}
+  .logos{margin:0}
+  .see{margin-top:56px;text-align:left}
+}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
 </style>
 <!-- Apollo website visitors -->
@@ -127,6 +147,7 @@ footer a:hover{text-decoration:underline}
   <header class="top"><a class="logo" href="https://www.synapsemfg.com/"><img src="https://www.synapsemfg.com/assets/logo-64.png" alt="" width="28" height="28">Synapse Mfg</a></header>
 
   <main id="content">
+    <div class="intro">
     <div class="ok" role="status">
       <div class="ok-ic" aria-hidden="true">&#10003;</div>
       <div><b id="ok-title">Your call with Grant is confirmed.</b><span id="ok-when">The time and link are in your calendar invite.</span></div>
@@ -134,6 +155,9 @@ footer a:hover{text-decoration:underline}
 
     <h1><em>Watch this</em> before our call.</h1>
     <p class="lede">Under a minute on how we book meetings with the people who sign big orders, so our time together goes to your numbers.</p>
+    </div>
+
+    <div class="media">
 
     <!-- VIDEO: set VIDEO below (an .mp4 file in this repo, a YouTube id, or a Loom link) -->
     <div class="vid" id="vid">
@@ -141,6 +165,9 @@ footer a:hover{text-decoration:underline}
     </div>
     <div class="bar" aria-hidden="true"><i id="bar"></i></div>
     <div class="vid-meta"><span>From Grant, our director</span><span id="vid-len"></span></div>
+    </div>
+
+    <div class="grid2">
 
     <section aria-labelledby="bring-title">
       <div class="tag">Before the call</div>
@@ -162,30 +189,27 @@ footer a:hover{text-decoration:underline}
       </ol>
     </section>
 
-    <section aria-labelledby="proof-title">
-      <div class="tag">Client results</div>
-      <h2 id="proof-title">Manufacturers only.</h2>
-      <div class="cards">
-        <div class="card"><div class="num">20<small>meetings</small></div><div class="niche">Respiratory protection supplier</div><p>Safety and industrial hygiene buyers booked from a cold list. 100% show rate.</p></div>
-        <div class="card"><div class="num">11<small>in 3 weeks</small></div><div class="niche">Level sensor manufacturer</div><p>Plant and utility buyers on the calendar within three weeks of going live, with site visits scheduled.</p></div>
-      </div>
+    </div>
+
+    <section class="logos-sec" aria-label="Companies we have booked meetings at">
       <div class="logos"><div class="logos-label">Meetings booked at</div><div class="mq-track" id="mq"></div></div>
     </section>
 
+    <div class="grid2 faq-wrap">
     <section aria-labelledby="faq-title">
       <div class="tag">Questions</div>
       <h2 id="faq-title">Before we meet.</h2>
       <div class="faq">
-        <details><summary>Who will I meet?</summary><p>Grant, our director. He runs every first call himself.</p></details>
+        <details><summary>Who will I meet?</summary><p>Grant, our director. He runs every first call himself. You can reach him directly at <a href="tel:+18478633991">(847) 863-3991</a>.</p></details>
         <details><summary>Do I need to prepare slides or anything else?</summary><p>No. The three numbers above are enough. Ballpark is fine.</p></details>
-        <details><summary>What if I need a new time?</summary><p>Use the reschedule link in your calendar invite, or reply to the confirmation email.</p></details>
-        <details><summary>How do you charge?</summary><p>Per qualified meeting held, bought in bundles. No retainer. Your price comes from your own numbers on the call.</p></details>
       </div>
     </section>
 
     <div class="see">
       <h2>See you on the call.</h2>
       <p>Watch the video first. It makes the 30 minutes count.</p>
+      <p>Questions before then? Call or text Grant at <a href="tel:+18478633991">(847) 863-3991</a>.</p>
+    </div>
     </div>
   </main>
 
@@ -203,7 +227,7 @@ footer a:hover{text-decoration:underline}
     poster: '',     // e.g. '/assets/precall-poster.jpg'
     youtube: '',    // e.g. 'dQw4w9WgXcQ' (unlisted is fine)
     loom: '',       // e.g. 'https://www.loom.com/share/abc123'
-    ratio: '9/16'   // '9/16' vertical, '16/9' landscape
+    ratio: '16/9'   // '16/9' landscape (screen recording), '9/16' vertical
   };
 
   var q=new URLSearchParams(location.search);
@@ -216,14 +240,15 @@ footer a:hover{text-decoration:underline}
   function ev(n,p){try{if(window.fbq)fbq('trackCustom',n,p||{});if(window.gtag)gtag('event',n,p||{});}catch(e){}}
 
   var box=document.getElementById('vid'),empty=document.getElementById('vid-empty'),bar=document.getElementById('bar'),len=document.getElementById('vid-len');
-  box.style.setProperty('--ar',VIDEO.ratio||'9/16');
+  box.style.setProperty('--ar',VIDEO.ratio||'16/9');
+  var r=(VIDEO.ratio||'16/9').split('/');if(+r[0]<+r[1])box.classList.add('portrait');
   if(VIDEO.mp4){
     var v=document.createElement('video');
     v.src=VIDEO.mp4;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';
     if(VIDEO.poster)v.poster=VIDEO.poster;
     v.setAttribute('aria-label','Video from Grant before your call');
     box.appendChild(v);empty.remove();
-    v.addEventListener('loadedmetadata',function(){var m=Math.round(v.duration/60);if(m>0)len.textContent=m+' min';});
+    v.addEventListener('loadedmetadata',function(){var d=Math.round(v.duration);len.textContent=Math.floor(d/60)+':'+('0'+d%60).slice(-2);});
     var seen={};
     v.addEventListener('play',function(){if(!seen.play){seen.play=1;ev('PreCallVideoPlay');}});
     v.addEventListener('timeupdate',function(){if(!v.duration)return;var p=v.currentTime/v.duration;bar.style.width=(p*100).toFixed(1)+'%';[25,50,75,95].forEach(function(t){if(p*100>=t&&!seen[t]){seen[t]=1;ev('PreCallVideo'+t);}});});
