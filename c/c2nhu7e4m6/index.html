@@ -81,7 +81,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,rgba(255,255,255,.95) 0
 .trained-note{color:var(--muted);font-size:12px;line-height:1.5;margin:14px 0 0}
 .call-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 0;flex-wrap:wrap}
 .call-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.call-tabs::before{content:"Call";color:var(--muted);font-size:13px;margin-right:2px}
+.call-tabs::before{content:"Caller";color:var(--muted);font-size:13px;margin-right:2px}
 .call-tabs button{min-width:34px}
 @media (max-width:420px){.call-tabs::before{display:none}.call-tabs button{min-width:32px;padding:6px 9px}}
 .call-tabs button,.call-next{padding:6px 11px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
@@ -318,16 +318,10 @@ footer a:hover{text-decoration:underline}
   // audio: a file next to this page, or a full https URL. best: where "Hear the booking" starts. booked: when the meeting is set.
   var EX='https://call-example-1.netlify.app/';
   var CALLS=[
-    {audio:'call.mp3', head:['Driving home. Losing signal. ','Still booked.'], sub:'He was driving home and losing signal. The meeting was still booked, and he showed up.', best:305, booked:442,
+    {who:'Daniel', audio:'call.mp3', head:['Driving home. Losing signal. ','Still booked.'], sub:'He was driving home and losing signal. The meeting was still booked, and he showed up.', best:305, booked:442,
      marks:[[54,'Not his area'],[117,'Names his vendor'],[305,'The ask'],[332,'Driving, losing signal'],[353,'Pushes for the invite'],[442,'Booked',1]]},
-    {audio:EX+'call2.mp3', head:['“Just send me an email.” ','Booked anyway.'], sub:'He asked for an email instead. He left with a Wednesday meeting, and thanked us for how we found him.', best:182, booked:372,
-     marks:[[53,'What he uses now'],[150,'“How you got my info”'],[182,'The ask'],[212,'“Just email me”'],[303,'Locks in a time'],[372,'Booked',1]]},
-    {audio:EX+'call3.mp3', head:['Friday afternoon. “Email me.” ','Booked in 3½ minutes.'], sub:'Late on a Friday, when nobody wants to pick up. He asked for an email first and left with a Tuesday meeting.', best:101, booked:213,
-     marks:[[39,'Owns the problem'],[66,'What he uses now'],[101,'The pitch'],[130,'“Just email me”'],[168,'Proposes days'],[213,'Booked',1]]},
-    {audio:EX+'call4.mp3', head:['“Who are you with?” ','Booked in 2 minutes.'], sub:'Skeptical from the first line. He had a live job with that exact scope and picked the day himself.', best:55, booked:138,
-     marks:[[12,'“Who are you with?”'],[43,'Has a live job'],[55,'The ask'],[87,'He picks the day'],[138,'Booked',1]]},
-    {audio:EX+'call5.mp3', head:['Already bought from someone else. ','Still booked.'], sub:'He had already ordered from another vendor. He still took the meeting, at 7:30 AM before his crew starts.', best:14, booked:167,
-     marks:[[14,'The pitch'],[40,'Already bought elsewhere'],[74,'“Want to see what you have”'],[150,'Offers Friday 7:30'],[167,'Booked',1]]}
+    {who:'Jessy', audio:EX+'call4.mp3', head:['“Who are you with?” ','Booked in 2 minutes.'], sub:'Skeptical from the first line. He had a live job with that exact scope and picked the day himself.', best:55, booked:138,
+     marks:[[12,'“Who are you with?”'],[43,'Has a live job'],[55,'The ask'],[87,'He picks the day'],[138,'Booked',1]]}
   ];
 
   var aud=document.getElementById('aud'),cur=0,pending=null,heard={};
@@ -352,7 +346,7 @@ footer a:hover{text-decoration:underline}
     var p=aud.play();if(p&&p.catch)p.catch(function(){});
     ev('PreCallAudioJump',{call:cur+1,at:t,from:src});
   }
-  var th='';CALLS.forEach(function(c,k){th+='<button type="button" role="tab" data-i="'+k+'" aria-label="Call '+(k+1)+'">'+(k+1)+'</button>';});
+  var th='';CALLS.forEach(function(c,k){th+='<button type="button" role="tab" data-i="'+k+'">'+c.who+'</button>';});
   tabs.innerHTML=th;
   tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.getAttribute('data-i'),'tab');});
   document.getElementById('call-next').addEventListener('click',function(){show(cur+1,'next');});
