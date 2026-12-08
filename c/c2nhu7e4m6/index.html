@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Watch Before Your Call | Synapse Mfg</title>
 <meta name="description" content="Your call with Synapse Mfg is confirmed. Watch this short video before we meet so our time goes to your numbers.">
-<meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://go.synapsemfg.com/">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#070b16">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="https://www.synapsemfg.com/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="https://www.synapsemfg.com/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Synapse Mfg">
-<meta property="og:url" content="https://go.synapsemfg.com/">
 <meta property="og:title" content="Your call is confirmed. Watch this first.">
 <meta property="og:description" content="A short video before your call with Grant at Synapse Mfg.">
 <meta property="og:image" content="https://www.synapsemfg.com/assets/og.png">
@@ -58,6 +58,39 @@ h1 em{font-style:normal;background:linear-gradient(90deg,rgba(255,255,255,.95) 0
 .vid-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin:10px 2px 0}
 .bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 2px 0}
 .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+
+/* real call */
+.call{margin:22px 0 0;padding:18px;border:1px solid var(--accent-line);border-radius:18px;background:linear-gradient(160deg,rgba(74,158,255,.10),rgba(15,24,43,.9) 55%)}
+.call-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--text2)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.call h2{margin:12px 0 4px;font-size:26px}
+.call h2 em{font-style:normal;background:linear-gradient(90deg,rgba(255,255,255,.95) 0%,#4a9eff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.call p.sub{color:var(--text2);font-size:14px;margin:0 0 14px}
+.play{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--accent-line);background:var(--accent-dim);color:var(--text);font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-align:left}
+.play:hover{background:rgba(74,158,255,.22)}
+.play .pi{flex:0 0 38px;height:38px;border-radius:50%;background:var(--accent);color:#06101f;display:grid;place-items:center}
+.play small{display:block;font-weight:400;color:var(--text2);font-size:13px}
+.call audio{width:100%;margin:12px 0 0;height:40px;color-scheme:dark}
+.moments{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.moments button{padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text2);font:inherit;font-size:13px;cursor:pointer}
+.moments button b{color:var(--accent);font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}
+.moments button.won{border-color:rgba(52,211,153,.45);color:var(--text)}
+.moments button.won b{color:var(--green)}
+.call-foot{color:var(--muted);font-size:13px;margin:12px 0 0}
+.trained-note{color:var(--muted);font-size:12px;line-height:1.5;margin:14px 0 0}
+.call-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+.call-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.call-tabs::before{content:"Call";color:var(--muted);font-size:13px;margin-right:2px}
+.call-tabs button{min-width:34px}
+@media (max-width:420px){.call-tabs::before{display:none}.call-tabs button{min-width:32px;padding:6px 9px}}
+.call-tabs button,.call-next{padding:6px 11px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.call-tabs button[aria-selected="true"]{border-color:var(--accent-line);background:var(--accent-dim);color:var(--accent)}
+.call-next{border-color:var(--accent-line);color:var(--accent)}
+.call-count{color:var(--muted);font-size:12px;margin:8px 2px 0}
+/* blank video player */
+.vid-empty .vp{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;margin:0 auto 12px;color:#fff}
+@media (min-width:980px){.call{padding:24px 28px}.call h2{font-size:32px}}
 
 section{padding:34px 0 0}
 .tag{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
@@ -115,6 +148,10 @@ footer a:hover{text-decoration:underline}
 .grid2{display:grid;gap:0}
 .see p a,.faq p a{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap}
 .see p+p{margin-top:6px}
+.grant-line{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 16px;border-radius:12px;background:var(--accent);color:#06101f;font-weight:700;font-size:16px;text-decoration:none}
+.grant-line:hover{filter:brightness(1.08)}
+.grant-foot{color:var(--text);font-size:14px;margin:0 0 8px}
+.grant-foot a{color:var(--accent);font-weight:600}
 @media (min-width:980px){
   .wrap{max-width:1080px;padding:0 40px}
   .top{padding:26px 0 10px}
@@ -161,10 +198,23 @@ footer a:hover{text-decoration:underline}
 
     <!-- VIDEO: set VIDEO below (an .mp4 file in this repo, a YouTube id, or a Loom link) -->
     <div class="vid" id="vid">
-      <div class="vid-empty" id="vid-empty"><div><b>Video coming</b>It'll play right here.</div></div>
+      <div class="vid-empty" id="vid-empty"><div><div class="vp" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="currentColor"/></svg></div>A short video from Grant</div></div>
     </div>
     <div class="bar" aria-hidden="true"><i id="bar"></i></div>
     <div class="vid-meta"><span>From Grant, our director</span><span id="vid-len"></span></div>
+
+    <div class="call" id="call" aria-labelledby="call-h">
+      <div class="call-top"><span class="live"><i aria-hidden="true"></i>Real cold calls</span><span>Names bleeped</span></div>
+      <div class="call-nav"><div class="call-tabs" id="call-tabs" role="tablist" aria-label="Calls"></div><button type="button" class="call-next" id="call-next" aria-label="Next call">Next &rarr;</button></div>
+      <h2 id="call-h"><span id="call-hA"></span><em id="call-hB"></em></h2>
+      <p class="sub" id="call-sub"></p>
+      <button type="button" class="play" id="play-best"><span class="pi" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 1l12 7-12 7z" fill="currentColor"/></svg></span><span>Hear the booking<small id="best-len"></small></span></button>
+      <audio id="aud" controls preload="none" aria-label="Real cold call recording"></audio>
+      <div class="call-count" id="call-count"></div>
+      <div class="moments" id="moments" aria-label="Jump to a moment in the call"></div>
+      <p class="trained-note">*Our callers are specifically trained in the industrial sector. We&rsquo;ve sold complex items like metal detection, level sensors and bottling equipment, and commodities such as curtains, labels and CNC machining.</p>
+      <p class="call-foot">You hear every call we make for you in your dashboard.</p>
+    </div>
     </div>
 
     <div class="grid2">
@@ -207,13 +257,15 @@ footer a:hover{text-decoration:underline}
 
     <div class="see">
       <h2>See you on the call.</h2>
-      <p>Watch the video first. It makes the 30 minutes count.</p>
-      <p>Questions before then? Call or text Grant at <a href="tel:+18478633991">(847) 863-3991</a>.</p>
+      <p id="see-first">Watch the video first. It makes the 30 minutes count.</p>
+      <p>Questions before then? Call or text Grant directly.</p>
+      <a class="grant-line" href="tel:+18478633991"><span aria-hidden="true">&#9742;</span> Grant: (847) 863-3991</a>
     </div>
     </div>
   </main>
 
   <footer>
+    <div class="grant-foot">Grant&rsquo;s direct line: <a href="tel:+18478633991">(847) 863-3991</a> &middot; call or text</div>
     <div>&copy; 2026 Synapse Mfg &middot; (561) 506-9230</div>
     <div class="links"><a href="https://www.synapsemfg.com/privacy.html">Privacy Policy</a><a href="https://www.synapsemfg.com/terms.html">Terms &amp; Conditions</a><a href="https://www.synapsemfg.com/accessibility/">Accessibility</a></div>
   </footer>
@@ -257,7 +309,58 @@ footer a:hover{text-decoration:underline}
     f.src=VIDEO.youtube?('https://www.youtube-nocookie.com/embed/'+encodeURIComponent(VIDEO.youtube)+'?rel=0&playsinline=1&modestbranding=1'):VIDEO.loom.replace('/share/','/embed/')+'?hide_owner=true&hide_share=true&hide_title=true';
     f.title='Video from Grant before your call';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';
     box.appendChild(f);empty.remove();document.querySelector('.bar').style.display='none';
-  }else{document.querySelector('.bar').style.display='none';}
+  }else{
+    // no video yet: keep a blank player in place
+    document.querySelector('.bar').style.display='none';
+  }
+
+  // ---- real calls: add or reorder calls here ----
+  // audio: a file next to this page, or a full https URL. best: where "Hear the booking" starts. booked: when the meeting is set.
+  var EX='https://call-example-1.netlify.app/';
+  var CALLS=[
+    {audio:'call.mp3', head:['Driving home. Losing signal. ','Still booked.'], sub:'He was driving home and losing signal. The meeting was still booked, and he showed up.', best:305, booked:442,
+     marks:[[54,'Not his area'],[117,'Names his vendor'],[305,'The ask'],[332,'Driving, losing signal'],[353,'Pushes for the invite'],[442,'Booked',1]]},
+    {audio:EX+'call2.mp3', head:['“Just send me an email.” ','Booked anyway.'], sub:'He asked for an email instead. He left with a Wednesday meeting, and thanked us for how we found him.', best:182, booked:372,
+     marks:[[53,'What he uses now'],[150,'“How you got my info”'],[182,'The ask'],[212,'“Just email me”'],[303,'Locks in a time'],[372,'Booked',1]]},
+    {audio:EX+'call3.mp3', head:['Friday afternoon. “Email me.” ','Booked in 3½ minutes.'], sub:'Late on a Friday, when nobody wants to pick up. He asked for an email first and left with a Tuesday meeting.', best:101, booked:213,
+     marks:[[39,'Owns the problem'],[66,'What he uses now'],[101,'The pitch'],[130,'“Just email me”'],[168,'Proposes days'],[213,'Booked',1]]},
+    {audio:EX+'call4.mp3', head:['“Who are you with?” ','Booked in 2 minutes.'], sub:'Skeptical from the first line. He had a live job with that exact scope and picked the day himself.', best:55, booked:138,
+     marks:[[12,'“Who are you with?”'],[43,'Has a live job'],[55,'The ask'],[87,'He picks the day'],[138,'Booked',1]]},
+    {audio:EX+'call5.mp3', head:['Already bought from someone else. ','Still booked.'], sub:'He had already ordered from another vendor. He still took the meeting, at 7:30 AM before his crew starts.', best:14, booked:167,
+     marks:[[14,'The pitch'],[40,'Already bought elsewhere'],[74,'“Want to see what you have”'],[150,'Offers Friday 7:30'],[167,'Booked',1]]}
+  ];
+
+  var aud=document.getElementById('aud'),cur=0,pending=null,heard={};
+  var tabs=document.getElementById('call-tabs'),mo=document.getElementById('moments');
+  function fmt(s){s=Math.round(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function mins(s){var m=Math.round(s/30)/2;return m<=1?'1 minute':(m%1?m:m.toFixed(0))+' minutes';}
+  aud.addEventListener('loadedmetadata',function(){if(pending!==null){try{aud.currentTime=pending;}catch(e){}pending=null;}});
+  function show(i,src){
+    cur=(i+CALLS.length)%CALLS.length;var c=CALLS[cur];
+    aud.pause();pending=null;aud.src=c.audio;aud.preload='none';
+    document.getElementById('call-hA').textContent=c.head[0];document.getElementById('call-hB').textContent=c.head[1];
+    document.getElementById('call-sub').textContent=c.sub;
+    document.getElementById('best-len').textContent='The '+mins(c.booked-c.best)+' from '+(c.marks.filter(function(m){return m[0]===c.best;})[0]||[0,'the ask'])[1].toLowerCase()+' to the booked meeting';
+    var mh='';c.marks.forEach(function(m){mh+='<button type="button" data-t="'+m[0]+'"'+(m[2]?' class="won"':'')+'><b>'+fmt(m[0])+'</b>'+m[1]+'</button>';});
+    mo.innerHTML=mh;
+    [].forEach.call(tabs.children,function(b,k){b.setAttribute('aria-selected',k===cur?'true':'false');});
+    document.getElementById('call-count').textContent='Call '+(cur+1)+' of '+CALLS.length;
+    if(src)ev('PreCallAudioSwitch',{call:cur+1,from:src});
+  }
+  function jump(t,src){
+    if(aud.readyState>=1){try{aud.currentTime=t;}catch(e){}}else{pending=t;aud.preload='auto';}
+    var p=aud.play();if(p&&p.catch)p.catch(function(){});
+    ev('PreCallAudioJump',{call:cur+1,at:t,from:src});
+  }
+  var th='';CALLS.forEach(function(c,k){th+='<button type="button" role="tab" data-i="'+k+'" aria-label="Call '+(k+1)+'">'+(k+1)+'</button>';});
+  tabs.innerHTML=th;
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.getAttribute('data-i'),'tab');});
+  document.getElementById('call-next').addEventListener('click',function(){show(cur+1,'next');});
+  mo.addEventListener('click',function(e){var b=e.target.closest('button');if(b)jump(+b.getAttribute('data-t'),'chip');});
+  document.getElementById('play-best').addEventListener('click',function(){jump(CALLS[cur].best,'best');});
+  aud.addEventListener('play',function(){if(!heard['p'+cur]){heard['p'+cur]=1;ev('PreCallAudioPlay',{call:cur+1});}});
+  aud.addEventListener('timeupdate',function(){if(aud.currentTime>=CALLS[cur].booked&&!heard['b'+cur]){heard['b'+cur]=1;ev('PreCallAudioHeardBooking',{call:cur+1});}});
+  show(0);
 
   ev('PreCallPageView');
 
