@@ -124,6 +124,9 @@ h2{font-size:25px;line-height:1.15;margin:0 0 14px}
 .mq-track img{height:26px;width:auto;opacity:.85}
 .mq-track img.sq{height:34px}
 @keyframes mq{to{transform:translateX(-50%)}}
+.mq-track.rev{animation-direction:reverse}
+.logos+.logos{margin-top:18px}
+.agenda-wrap{max-width:620px}
 
 /* faq */
 .faq{display:grid;gap:10px}
@@ -217,17 +220,7 @@ footer a:hover{text-decoration:underline}
     </div>
     </div>
 
-    <div class="grid2">
-
-    <section aria-labelledby="bring-title">
-      <div class="tag">Before the call</div>
-      <h2 id="bring-title">Bring three things.</h2>
-      <ul class="bring">
-        <li><i>1</i><div><b>Your average deal size</b><span>What one new account is worth to you, first order and over the years.</span></div></li>
-        <li><i>2</i><div><b>Your close rate</b><span>Out of 10 real conversations with a buyer, roughly how many become customers.</span></div></li>
-        <li><i>3</i><div><b>Everyone who decides</b><span>Forward the invite to anyone who signs off on new vendors, so one call is enough.</span></div></li>
-      </ul>
-    </section>
+    <div class="agenda-wrap">
 
     <section aria-labelledby="call-title">
       <div class="tag">On the call</div>
@@ -242,7 +235,9 @@ footer a:hover{text-decoration:underline}
     </div>
 
     <section class="logos-sec" aria-label="Companies we have booked meetings at">
-      <div class="logos"><div class="logos-label">Meetings booked at</div><div class="mq-track" id="mq"></div></div>
+      <div class="logos-label">Meetings booked at</div>
+      <div class="logos"><div class="mq-track" id="mq"></div></div>
+      <div class="logos"><div class="mq-track rev" id="mq2"></div></div>
     </section>
 
     <div class="grid2 faq-wrap">
@@ -251,7 +246,7 @@ footer a:hover{text-decoration:underline}
       <h2 id="faq-title">Before we meet.</h2>
       <div class="faq">
         <details><summary>Who will I meet?</summary><p>Grant, our director. He runs every first call himself. You can reach him directly at <a href="tel:+18478633991">(847) 863-3991</a>.</p></details>
-        <details><summary>Do I need to prepare slides or anything else?</summary><p>No. The three numbers above are enough. Ballpark is fine.</p></details>
+        <details><summary>Do I need to prepare slides or anything else?</summary><p>No. Just know roughly what a new account is worth to you and how many of your sales conversations close. Ballpark is fine.</p></details>
       </div>
     </section>
 
@@ -370,9 +365,16 @@ footer a:hover{text-decoration:underline}
   ev('PreCallPageView');
 
   var logos=[["nasa","NASA",1],["boeing","Boeing"],["caterpillar","Caterpillar"],["lockheed-martin","Lockheed Martin"],["us-army","U.S. Army"],["honeywell","Honeywell"],["john-deere","John Deere"],["3m","3M"],["ge","GE",1],["chevron","Chevron"],["eaton","Eaton"],["siemens","Siemens"],["us-department-of-energy","U.S. Department of Energy",1],["exxon","Exxon"],["emerson","Emerson"],["tyson-foods","Tyson Foods"]];
-  var mq=document.getElementById('mq'),h='';
-  for(var r=0;r<2;r++)logos.forEach(function(l){h+='<img src="https://www.synapsemfg.com/assets/logos/'+l[0]+'.webp" alt="'+(r?'':l[1])+'"'+(r?' aria-hidden="true"':'')+(l[2]?' class="sq"':'')+' loading="lazy" decoding="async">';});
-  mq.innerHTML=h;
+  // two rows: the first half scrolls left, the second half scrolls right
+  function row(el,list){
+    var h='';
+    // 4 copies, so half the track (2 copies) is always wider than the screen and the loop is seamless
+    for(var r=0;r<4;r++)list.forEach(function(l){h+='<img src="https://www.synapsemfg.com/assets/logos/'+l[0]+'.webp" alt="'+(r?'':l[1])+'"'+(r?' aria-hidden="true"':'')+(l[2]?' class="sq"':'')+' loading="lazy" decoding="async">';});
+    el.innerHTML=h;
+  }
+  var half=Math.ceil(logos.length/2);
+  row(document.getElementById('mq'),logos.slice(0,half));
+  row(document.getElementById('mq2'),logos.slice(half));
 })();
 </script>
 </body>
