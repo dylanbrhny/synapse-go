@@ -329,9 +329,12 @@ footer a:hover{text-decoration:underline}
   function fmt(s){s=Math.round(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
   function mins(s){var m=Math.round(s/30)/2;return m<=1?'1 minute':(m%1?m:m.toFixed(0))+' minutes';}
   aud.addEventListener('loadedmetadata',function(){if(pending!==null){try{aud.currentTime=pending;}catch(e){}pending=null;}});
+  var shown=-1;
   function show(i,src){
-    cur=(i+CALLS.length)%CALLS.length;var c=CALLS[cur];
-    aud.pause();pending=null;aud.src=c.audio;aud.preload='none';
+    i=(i+CALLS.length)%CALLS.length;if(i===shown)return;
+    cur=shown=i;var c=CALLS[cur];
+    // full reset so the previous call can never keep playing
+    aud.pause();pending=null;aud.removeAttribute('src');aud.load();aud.preload='none';aud.src=c.audio;
     document.getElementById('call-hA').textContent=c.head[0];document.getElementById('call-hB').textContent=c.head[1];
     document.getElementById('call-sub').textContent=c.sub;
     document.getElementById('best-len').textContent='The '+mins(c.booked-c.best)+' from '+(c.marks.filter(function(m){return m[0]===c.best;})[0]||[0,'the ask'])[1].toLowerCase()+' to the booked meeting';
@@ -353,6 +356,14 @@ footer a:hover{text-decoration:underline}
   mo.addEventListener('click',function(e){var b=e.target.closest('button');if(b)jump(+b.getAttribute('data-t'),'chip');});
   document.getElementById('play-best').addEventListener('click',function(){jump(CALLS[cur].best,'best');});
   aud.addEventListener('play',function(){if(!heard['p'+cur]){heard['p'+cur]=1;ev('PreCallAudioPlay',{call:cur+1});}});
+
+  // only one thing plays at a time: on this page (calls and the video) and across open tabs of this page
+  var me=Math.random().toString(36).slice(2),bc=null;
+  try{bc=new BroadcastChannel('synapse-precall');bc.onmessage=function(e){if(e.data&&e.data.playing&&e.data.playing!==me){[].forEach.call(document.querySelectorAll('audio,video'),function(m){m.pause();});}};}catch(e){}
+  document.addEventListener('play',function(e){
+    [].forEach.call(document.querySelectorAll('audio,video'),function(m){if(m!==e.target)m.pause();});
+    if(bc)try{bc.postMessage({playing:me});}catch(x){}
+  },true);
   aud.addEventListener('timeupdate',function(){if(aud.currentTime>=CALLS[cur].booked&&!heard['b'+cur]){heard['b'+cur]=1;ev('PreCallAudioHeardBooking',{call:cur+1});}});
   show(0);
 
