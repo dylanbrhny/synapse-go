@@ -188,13 +188,28 @@ footer a:hover{text-decoration:underline}
 .big-play:hover{transform:scale(1.06)}
 @keyframes bp-ring{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}100%{box-shadow:0 0 0 26px rgba(52,211,153,0)}}
 @media (max-width:520px){.big-play{width:68px;height:68px}.watch-cue{font-size:17px}}
+/* big video buttons under the player */
+.vctl{display:flex;align-items:center;gap:8px;margin:10px 0 0}
+.vctl[hidden]{display:none}
+.vctl button{height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);font:inherit;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vctl button:hover{background:rgba(255,255,255,.11)}
+.vctl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#vc-speed{min-width:58px;font-variant-numeric:tabular-nums}
+#vc-speed.on{border-color:var(--accent-line);background:var(--accent-dim);color:#cfe4ff}
+#vc-fs{margin-left:auto}
+.vc-vol{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.vc-vol input{flex:1;min-width:0;max-width:160px;accent-color:var(--green);height:44px}
+.vc-vol.no-slider input{display:none}
+.vctl .i-pause,.vctl.playing .i-play,.vctl .i-off,.vctl.muted .i-on{display:none}
+.vctl.playing .i-pause,.vctl.muted .i-off{display:block}
+@media (max-width:420px){.vctl{gap:6px}.vctl button{padding:0 11px}.vctl .vc-t{display:none}}
 /* the call player stays hidden until the call is playing */
 .call audio.idle{display:none}
 /* phones: fewer elements, bigger video */
 @media (max-width:600px){
   .ok{padding:10px 12px;margin:10px 0 14px}.ok b{font-size:14px}.ok span{font-size:13px}
   .watch-cue{margin:4px 0 10px}.wc-arrows i:nth-child(n+2){display:none}
-  .vid{width:calc(100% + 40px);margin:0 -20px;border-radius:0;border-left:0;border-right:0}
+  .vid{border-radius:14px}
   .bar{display:none}
   .call{padding:16px}.call h2{font-size:24px}
   .call-top>span:last-child{display:none}
@@ -236,6 +251,15 @@ footer a:hover{text-decoration:underline}
       <div class="vid-empty" id="vid-empty"><div><div class="vp" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="currentColor"/></svg></div>A short video from Grant</div></div>
     </div>
     <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="vctl" id="vctl" hidden>
+      <button type="button" id="vc-play" aria-label="Play"><svg class="i-play" width="16" height="18" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="currentColor"/></svg><svg class="i-pause" width="16" height="18" viewBox="0 0 14 16"><path d="M2 1h3.5v14H2zM8.5 1H12v14H8.5z" fill="currentColor"/></svg><span class="vc-t">Play</span></button>
+      <button type="button" id="vc-speed" aria-label="Playback speed, 1x">1x</button>
+      <div class="vc-vol">
+        <button type="button" id="vc-mute" aria-label="Mute"><svg class="i-on" width="20" height="18" viewBox="0 0 20 18"><path d="M2 6h4l5-4v14l-5-4H2z" fill="currentColor"/><path d="M14 5.5a5 5 0 010 7M16.5 3a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><svg class="i-off" width="20" height="18" viewBox="0 0 20 18"><path d="M2 6h4l5-4v14l-5-4H2z" fill="currentColor"/><path d="M14 6l5 6M19 6l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <input type="range" id="vc-volr" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+      </div>
+      <button type="button" id="vc-fs" aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M1 6V1h5M12 1h5v5M17 12v5h-5M6 17H1v-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vc-t">Full screen</span></button>
+    </div>
     <div class="vid-meta"><span>From Grant, our director</span><span id="vid-len"></span></div>
 
     <div class="call" id="call" aria-labelledby="call-h">
@@ -335,6 +359,28 @@ footer a:hover{text-decoration:underline}
     // controls appear once it plays, so they never sit on top of the big play button
     v.addEventListener('click',function(){if(!v.controls){var p=v.play();if(p&&p.catch)p.catch(function(){});}});
     v.addEventListener('play',function(){v.controls=true;bp.remove();box.classList.remove('nudge');if(cue)cue.style.display='none';});
+
+    // big buttons under the video: play, speed, volume, full screen
+    var ctl=document.getElementById('vctl');ctl.hidden=false;
+    var vPlay=document.getElementById('vc-play'),vSpeed=document.getElementById('vc-speed'),vMute=document.getElementById('vc-mute'),vVol=document.getElementById('vc-volr'),vFs=document.getElementById('vc-fs');
+    function playPause(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();}
+    function syncPlay(){var on=!v.paused;ctl.classList.toggle('playing',on);vPlay.setAttribute('aria-label',on?'Pause':'Play');vPlay.querySelector('.vc-t').textContent=on?'Pause':'Play';}
+    vPlay.addEventListener('click',playPause);v.addEventListener('play',syncPlay);v.addEventListener('pause',syncPlay);
+    var speeds=[1,1.25,1.5,1.75,2],si=0;
+    vSpeed.addEventListener('click',function(){si=(si+1)%speeds.length;v.playbackRate=v.defaultPlaybackRate=speeds[si];vSpeed.textContent=speeds[si]+'x';vSpeed.setAttribute('aria-label','Playback speed, '+speeds[si]+'x');vSpeed.classList.toggle('on',si>0);ev('PreCallVideoSpeed',{rate:speeds[si]});});
+    function syncVol(){var m=v.muted||v.volume===0;ctl.classList.toggle('muted',m);vMute.setAttribute('aria-label',m?'Unmute':'Mute');if(!v.muted)vVol.value=v.volume;}
+    vMute.addEventListener('click',function(){if(v.muted||v.volume===0){v.muted=false;if(v.volume===0)v.volume=1;}else v.muted=true;syncVol();});
+    vVol.addEventListener('input',function(){v.volume=+vVol.value;v.muted=+vVol.value===0;syncVol();});
+    v.addEventListener('volumechange',syncVol);
+    // iPhones ignore volume set by the page (hardware buttons only), so show just the mute button there
+    try{v.volume=0.5;if(v.volume!==0.5)vVol.parentNode.classList.add('no-slider');v.volume=1;}catch(e){vVol.parentNode.classList.add('no-slider');}
+    vFs.addEventListener('click',function(){
+      ev('PreCallVideoFullscreen');
+      if(v.requestFullscreen){v.requestFullscreen().catch(function(){});}
+      else if(v.webkitRequestFullscreen){v.webkitRequestFullscreen();}
+      else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}
+      if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    });
     v.addEventListener('loadedmetadata',function(){var d=Math.round(v.duration);len.textContent=Math.floor(d/60)+':'+('0'+d%60).slice(-2);});
     var seen={};
     v.addEventListener('play',function(){if(!seen.play){seen.play=1;ev('PreCallVideoPlay');}});
