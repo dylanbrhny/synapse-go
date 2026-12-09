@@ -188,6 +188,19 @@ footer a:hover{text-decoration:underline}
 .big-play:hover{transform:scale(1.06)}
 @keyframes bp-ring{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}100%{box-shadow:0 0 0 26px rgba(52,211,153,0)}}
 @media (max-width:520px){.big-play{width:68px;height:68px}.watch-cue{font-size:17px}}
+/* the call player stays hidden until the call is playing */
+.call audio.idle{display:none}
+/* phones: fewer elements, bigger video */
+@media (max-width:600px){
+  .ok{padding:10px 12px;margin:10px 0 14px}.ok b{font-size:14px}.ok span{font-size:13px}
+  .watch-cue{margin:4px 0 10px}.wc-arrows i:nth-child(n+2){display:none}
+  .vid{width:calc(100% + 40px);margin:0 -20px;border-radius:0;border-left:0;border-right:0}
+  .bar{display:none}
+  .call{padding:16px}.call h2{font-size:24px}
+  .call-top>span:last-child{display:none}
+  .moments{display:none}
+  .trained-note{font-size:12px;margin-top:12px}
+}
 @media (prefers-reduced-motion:reduce){.mq-track{animation:none}.wc-arrows i,.watch-cue b,.vid.nudge,.big-play{animation:none}.wc-arrows i{opacity:1}}
 </style>
 <!-- Apollo website visitors -->
@@ -231,7 +244,7 @@ footer a:hover{text-decoration:underline}
       <h2 id="call-h"><span id="call-hA"></span><em id="call-hB"></em></h2>
       <p class="sub" id="call-sub"></p>
       <button type="button" class="play" id="play-best"><span class="pi" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 1l12 7-12 7z" fill="currentColor"/></svg></span><span>Hear the booking<small id="best-len"></small></span></button>
-      <audio id="aud" controls preload="none" aria-label="Real cold call recording"></audio>
+      <audio id="aud" class="idle" controls preload="none" aria-label="Real cold call recording"></audio>
       <div class="call-count" id="call-count"></div>
       <div class="moments" id="moments" aria-label="Jump to a moment in the call"></div>
       <p class="trained-note">*Our callers are specifically trained in the industrial sector. We&rsquo;ve sold complex items like metal detection, level sensors and bottling equipment, and commodities such as curtains, labels and CNC machining.</p>
@@ -310,7 +323,7 @@ footer a:hover{text-decoration:underline}
   var r=(VIDEO.ratio||'16/9').split('/');if(+r[0]<+r[1])box.classList.add('portrait');
   if(VIDEO.mp4){
     var v=document.createElement('video');
-    v.src=VIDEO.mp4;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';
+    v.src=VIDEO.mp4;v.controls=false;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';
     if(VIDEO.poster)v.poster=VIDEO.poster;
     v.setAttribute('aria-label','Video from Grant before your call');
     box.appendChild(v);empty.remove();
@@ -320,7 +333,9 @@ footer a:hover{text-decoration:underline}
     bp.innerHTML='<svg width="30" height="34" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="currentColor"/></svg>';
     box.appendChild(bp);box.classList.add('nudge');
     bp.addEventListener('click',function(){var p=v.play();if(p&&p.catch)p.catch(function(){});ev('PreCallBigPlay');});
-    v.addEventListener('play',function(){bp.remove();box.classList.remove('nudge');if(cue)cue.style.display='none';});
+    // controls appear once it plays, so they never sit on top of the big play button
+    v.addEventListener('click',function(){if(!v.controls){var p=v.play();if(p&&p.catch)p.catch(function(){});}});
+    v.addEventListener('play',function(){v.controls=true;bp.remove();box.classList.remove('nudge');if(cue)cue.style.display='none';});
     v.addEventListener('loadedmetadata',function(){var d=Math.round(v.duration);len.textContent=Math.floor(d/60)+':'+('0'+d%60).slice(-2);});
     var seen={};
     v.addEventListener('play',function(){if(!seen.play){seen.play=1;ev('PreCallVideoPlay');}});
@@ -375,7 +390,7 @@ footer a:hover{text-decoration:underline}
   document.getElementById('call-next').addEventListener('click',function(){show(cur+1,'next');});
   mo.addEventListener('click',function(e){var b=e.target.closest('button');if(b)jump(+b.getAttribute('data-t'),'chip');});
   document.getElementById('play-best').addEventListener('click',function(){jump(CALLS[cur].best,'best');});
-  aud.addEventListener('play',function(){if(!heard['p'+cur]){heard['p'+cur]=1;ev('PreCallAudioPlay',{call:cur+1});}});
+  aud.addEventListener('play',function(){aud.classList.remove('idle');if(!heard['p'+cur]){heard['p'+cur]=1;ev('PreCallAudioPlay',{call:cur+1});}});
 
   // only one thing plays at a time: on this page (calls and the video) and across open tabs of this page
   var me=Math.random().toString(36).slice(2),bc=null;
