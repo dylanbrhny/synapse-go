@@ -124,7 +124,7 @@ h2{font-size:25px;line-height:1.15;margin:0 0 14px}
 .card p{color:var(--text2);font-size:14px;line-height:1.5}
 .logos{margin:0 -20px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .logos-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0 0 12px}
-.mq-track{display:flex;gap:36px;width:max-content;align-items:center;animation:mq 80s linear infinite}
+.mq-track{display:flex;gap:36px;width:max-content;align-items:center;animation:mq 40s linear infinite;will-change:transform}
 .mq-track img{height:26px;width:auto;opacity:.85}
 .mq-track img.sq{height:34px}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -213,10 +213,9 @@ footer a:hover{text-decoration:underline}
   .bar{display:none}
   .call{padding:16px}.call h2{font-size:24px}
   .call-top>span:last-child{display:none}
-  .moments{display:none}
-  .trained-note{font-size:12px;margin-top:12px}
+  .moments{gap:6px}.moments button{padding:8px 11px}
 }
-@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.wc-arrows i,.watch-cue b,.vid.nudge,.big-play{animation:none}.wc-arrows i{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation-duration:90s}.wc-arrows i,.watch-cue b,.vid.nudge,.big-play{animation:none}.wc-arrows i{opacity:1}}
 </style>
 <!-- Apollo website visitors -->
 <script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,o.onload=function(){window.trackingFunctions.onLoad({appId:"67f596c637b5240021c4bab2"})},document.head.appendChild(o)}initApollo();</script>
@@ -271,8 +270,6 @@ footer a:hover{text-decoration:underline}
       <audio id="aud" class="idle" controls preload="none" aria-label="Real cold call recording"></audio>
       <div class="call-count" id="call-count"></div>
       <div class="moments" id="moments" aria-label="Jump to a moment in the call"></div>
-      <p class="trained-note">*Our callers are specifically trained in the industrial sector. We&rsquo;ve sold complex items like metal detection, level sensors and bottling equipment, and commodities such as curtains, labels and CNC machining.</p>
-      <p class="call-foot">You hear every call we make for you in your dashboard.</p>
     </div>
     </div>
 
@@ -293,6 +290,7 @@ footer a:hover{text-decoration:underline}
     <section class="logos-sec" aria-label="Companies we have booked meetings at">
       <div class="logos-label">Meetings booked at</div>
       <div class="logos"><div class="mq-track" id="mq"></div></div>
+      <div class="logos"><div class="mq-track rev" id="mq2"></div></div>
     </section>
 
     <div class="grid2 faq-wrap">
@@ -453,11 +451,13 @@ footer a:hover{text-decoration:underline}
   function row(el,list){
     var h='';
     // 4 copies, so half the track (2 copies) is always wider than the screen and the loop is seamless
-    for(var r=0;r<4;r++)list.forEach(function(l){h+='<img src="https://www.synapsemfg.com/assets/logos/'+l[0]+'.webp" alt="'+(r?'':l[1])+'"'+(r?' aria-hidden="true"':'')+(l[2]?' class="sq"':'')+' loading="lazy" decoding="async">';});
+    for(var r=0;r<4;r++)list.forEach(function(l){h+='<img src="https://www.synapsemfg.com/assets/logos/'+l[0]+'.webp" alt="'+(r?'':l[1])+'"'+(r?' aria-hidden="true"':'')+(l[2]?' class="sq"':'')+' decoding="async">';});
     el.innerHTML=h;
   }
-  // one row with every logo, moving one way
-  row(document.getElementById('mq'),logos);
+  // two rows: the first half scrolls left, the second half scrolls right
+  var half=Math.ceil(logos.length/2);
+  row(document.getElementById('mq'),logos.slice(0,half));
+  row(document.getElementById('mq2'),logos.slice(half));
 })();
 </script>
 </body>
