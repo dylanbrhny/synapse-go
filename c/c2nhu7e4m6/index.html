@@ -174,7 +174,21 @@ footer a:hover{text-decoration:underline}
   .logos{margin:0}
   .see{margin-top:56px;text-align:left}
 }
-@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
+/* watch-first nudge: shows until the video plays */
+.watch-cue{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 12px;color:var(--green);font-family:'Cal Sans','Inter',sans-serif;font-size:20px;letter-spacing:.01em}
+.watch-cue b{font-weight:400;animation:wc-pulse 1.4s ease-in-out infinite}
+.wc-arrows{display:inline-flex;gap:9px}
+.wc-arrows i{width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);animation:wc-bounce 1.2s ease-in-out infinite;opacity:.25}
+.wc-arrows i:nth-child(2){animation-delay:.15s}.wc-arrows i:nth-child(3){animation-delay:.3s}
+@keyframes wc-bounce{0%,100%{opacity:.25;transform:translateY(-3px) rotate(45deg)}50%{opacity:1;transform:translateY(4px) rotate(45deg)}}
+@keyframes wc-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.vid.nudge{animation:wc-glow 1.8s ease-in-out infinite}
+@keyframes wc-glow{0%,100%{box-shadow:0 0 0 1px rgba(52,211,153,.35),0 0 0 0 rgba(52,211,153,.45),0 24px 70px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 1px rgba(52,211,153,.7),0 0 0 10px rgba(52,211,153,0),0 24px 70px rgba(0,0,0,.55)}}
+.big-play{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:0;background:var(--green);color:#052016;display:grid;place-items:center;cursor:pointer;z-index:2;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:bp-ring 1.6s ease-out infinite}
+.big-play:hover{transform:scale(1.06)}
+@keyframes bp-ring{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}100%{box-shadow:0 0 0 26px rgba(52,211,153,0)}}
+@media (max-width:520px){.big-play{width:68px;height:68px}.watch-cue{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}.wc-arrows i,.watch-cue b,.vid.nudge,.big-play{animation:none}.wc-arrows i{opacity:1}}
 </style>
 <!-- Apollo website visitors -->
 <script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,o.onload=function(){window.trackingFunctions.onLoad({appId:"67f596c637b5240021c4bab2"})},document.head.appendChild(o)}initApollo();</script>
@@ -198,12 +212,13 @@ footer a:hover{text-decoration:underline}
     </div>
 
     <h1><em>Watch this</em> before our call.</h1>
-    <p class="lede">Under a minute on how we book meetings with the people who sign big orders, so our time together goes to your numbers.</p>
+    <p class="lede">Two minutes on how we book meetings with the people who sign big orders, so our time together goes to your numbers.</p>
     </div>
 
     <div class="media">
 
     <!-- VIDEO: set VIDEO below (an .mp4 file in this repo, a YouTube id, or a Loom link) -->
+    <div class="watch-cue" id="watch-cue" aria-hidden="true"><span class="wc-arrows"><i></i><i></i><i></i></span><b>Watch this first</b><span class="wc-arrows"><i></i><i></i><i></i></span></div>
     <div class="vid" id="vid">
       <div class="vid-empty" id="vid-empty"><div><div class="vp" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="currentColor"/></svg></div>A short video from Grant</div></div>
     </div>
@@ -211,7 +226,7 @@ footer a:hover{text-decoration:underline}
     <div class="vid-meta"><span>From Grant, our director</span><span id="vid-len"></span></div>
 
     <div class="call" id="call" aria-labelledby="call-h">
-      <div class="call-top"><span class="live"><i aria-hidden="true"></i>Real cold calls</span><span>Names bleeped</span></div>
+      <div class="call-top"><span class="live"><i aria-hidden="true"></i>A live call, only 2 days of training</span><span>Names bleeped</span></div>
       <div class="call-nav"><div class="call-tabs" id="call-tabs" role="tablist" aria-label="Calls"></div><button type="button" class="call-next" id="call-next" aria-label="Next call">Next &rarr;</button></div>
       <h2 id="call-h"><span id="call-hA"></span><em id="call-hB"></em></h2>
       <p class="sub" id="call-sub"></p>
@@ -274,11 +289,11 @@ footer a:hover{text-decoration:underline}
 (function(){
   // ---- the video: fill ONE of these ----
   var VIDEO = {
-    mp4: '',        // e.g. '/assets/precall.mp4' (file in this repo)
-    poster: '',     // e.g. '/assets/precall-poster.jpg'
+    mp4: 'precall.mp4',        // e.g. '/assets/precall.mp4' (file in this repo)
+    poster: 'precall-poster.jpg',     // e.g. '/assets/precall-poster.jpg'
     youtube: '',    // e.g. 'dQw4w9WgXcQ' (unlisted is fine)
     loom: '',       // e.g. 'https://www.loom.com/share/abc123'
-    ratio: '16/9'   // '16/9' landscape (screen recording), '9/16' vertical
+    ratio: '1920/810'   // '16/9' landscape (screen recording), '9/16' vertical
   };
 
   var q=new URLSearchParams(location.search);
@@ -299,6 +314,13 @@ footer a:hover{text-decoration:underline}
     if(VIDEO.poster)v.poster=VIDEO.poster;
     v.setAttribute('aria-label','Video from Grant before your call');
     box.appendChild(v);empty.remove();
+    // nudge: pulsing glow, arrows and a big play button until the video starts
+    var cue=document.getElementById('watch-cue'),bp=document.createElement('button');
+    bp.type='button';bp.className='big-play';bp.setAttribute('aria-label','Play the video from Grant');
+    bp.innerHTML='<svg width="30" height="34" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="currentColor"/></svg>';
+    box.appendChild(bp);box.classList.add('nudge');
+    bp.addEventListener('click',function(){var p=v.play();if(p&&p.catch)p.catch(function(){});ev('PreCallBigPlay');});
+    v.addEventListener('play',function(){bp.remove();box.classList.remove('nudge');if(cue)cue.style.display='none';});
     v.addEventListener('loadedmetadata',function(){var d=Math.round(v.duration);len.textContent=Math.floor(d/60)+':'+('0'+d%60).slice(-2);});
     var seen={};
     v.addEventListener('play',function(){if(!seen.play){seen.play=1;ev('PreCallVideoPlay');}});
@@ -317,9 +339,7 @@ footer a:hover{text-decoration:underline}
   // audio: a file next to this page, or a full https URL. best: where "Hear the booking" starts. booked: when the meeting is set.
   var EX='https://call-example-1.netlify.app/';
   var CALLS=[
-    {audio:'call.mp3', head:['Driving home. Losing signal. ','Still booked.'], sub:'He was driving home and losing signal. The meeting was still booked, and he showed up.', best:305, booked:442,
-     marks:[[54,'Not his area'],[117,'Names his vendor'],[305,'The ask'],[332,'Driving, losing signal'],[353,'Pushes for the invite'],[442,'Booked',1]]},
-    {audio:EX+'call4.mp3', head:['“Who are you with?” ','Booked in 2 minutes.'], sub:'Skeptical from the first line. He had a live job with that exact scope and picked the day himself.', best:55, booked:138,
+    {audio:'call2.mp3', head:['“Who are you with?” ','Booked in 2 minutes.'], sub:'Skeptical from the first line. He had a live job with that exact scope and picked the day himself.', best:55, booked:138,
      marks:[[12,'“Who are you with?”'],[43,'Has a live job'],[55,'The ask'],[87,'He picks the day'],[138,'Booked',1]]}
   ];
 
@@ -350,6 +370,7 @@ footer a:hover{text-decoration:underline}
   }
   var th='';CALLS.forEach(function(c,k){th+='<button type="button" role="tab" data-i="'+k+'" aria-label="Call '+(k+1)+'">'+(k+1)+'</button>';});
   tabs.innerHTML=th;
+  if(CALLS.length<2){document.querySelector('.call-nav').style.display='none';document.getElementById('call-count').style.display='none';}
   tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.getAttribute('data-i'),'tab');});
   document.getElementById('call-next').addEventListener('click',function(){show(cur+1,'next');});
   mo.addEventListener('click',function(e){var b=e.target.closest('button');if(b)jump(+b.getAttribute('data-t'),'chip');});
