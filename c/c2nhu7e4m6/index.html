@@ -124,7 +124,7 @@ h2{font-size:25px;line-height:1.15;margin:0 0 14px}
 .card p{color:var(--text2);font-size:14px;line-height:1.5}
 .logos{margin:0 -20px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .logos-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0 0 12px}
-.mq-track{display:flex;gap:36px;width:max-content;align-items:center;animation:mq 40s linear infinite}
+.mq-track{display:flex;gap:36px;width:max-content;align-items:center;animation:mq 80s linear infinite}
 .mq-track img{height:26px;width:auto;opacity:.85}
 .mq-track img.sq{height:34px}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -269,7 +269,6 @@ footer a:hover{text-decoration:underline}
     <section class="logos-sec" aria-label="Companies we have booked meetings at">
       <div class="logos-label">Meetings booked at</div>
       <div class="logos"><div class="mq-track" id="mq"></div></div>
-      <div class="logos"><div class="mq-track rev" id="mq2"></div></div>
     </section>
 
     <div class="grid2 faq-wrap">
@@ -405,16 +404,14 @@ footer a:hover{text-decoration:underline}
   ev('PreCallPageView');
 
   var logos=[["nasa","NASA",1],["boeing","Boeing"],["caterpillar","Caterpillar"],["lockheed-martin","Lockheed Martin"],["us-army","U.S. Army"],["honeywell","Honeywell"],["john-deere","John Deere"],["3m","3M"],["ge","GE",1],["chevron","Chevron"],["eaton","Eaton"],["siemens","Siemens"],["us-department-of-energy","U.S. Department of Energy",1],["exxon","Exxon"],["emerson","Emerson"],["tyson-foods","Tyson Foods"]];
-  // two rows: the first half scrolls left, the second half scrolls right
   function row(el,list){
     var h='';
     // 4 copies, so half the track (2 copies) is always wider than the screen and the loop is seamless
     for(var r=0;r<4;r++)list.forEach(function(l){h+='<img src="https://www.synapsemfg.com/assets/logos/'+l[0]+'.webp" alt="'+(r?'':l[1])+'"'+(r?' aria-hidden="true"':'')+(l[2]?' class="sq"':'')+' loading="lazy" decoding="async">';});
     el.innerHTML=h;
   }
-  var half=Math.ceil(logos.length/2);
-  row(document.getElementById('mq'),logos.slice(0,half));
-  row(document.getElementById('mq2'),logos.slice(half));
+  // one row with every logo, moving one way
+  row(document.getElementById('mq'),logos);
 })();
 </script>
 </body>
